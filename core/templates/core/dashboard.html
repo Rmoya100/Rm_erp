@@ -1,0 +1,90 @@
+<html> RM ERP
+
+</html>
+
+{% block content %}
+
+<nav>
+    <a href="#">ERP RM</a>
+    <span>Bienvenido, {{ user.first_name|default:user.username }}</span>
+    <a href="{% url 'logout' %}">Cerrar Sesión</a>
+</nav>
+<h2>Dasboard</h2>
+<p> Assigned roles:<strong> {{ roles|join:", " }} </strong></p>
+
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px; text-align: center;">
+    {% if permissions.customers > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Clientes</h3>
+        <p>{% if permissions.customers == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+
+    {% if permissions.suppliers > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Proveedores</h3>
+        <p>{% if permissions.suppliers == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+
+    {% if permissions.materials > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Materiales</h3>
+        <p>{% if permissions.materials == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+
+    {% if permissions.purchases > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Compras</h3>
+        <p>{% if permissions.purchases == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+
+    {% if permissions.sales > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Ventas</h3>
+        <p>{% if permissions.sales == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+
+    {% if permissions.inventory > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Inventario</h3>
+        <p>{% if permissions.inventory == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+
+    {% if permissions.accounting > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Contabilidad</h3>
+        <p>{% if permissions.accounting == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+
+    {% if permissions.reporting > 0 %}
+    <div style="border: 1px solid #000; padding:15px; border-radius: 8px;">
+        <h3>Reportes</h3>
+        <p>{% if permissions.reporting == 1 %}View only{% else %} Read and write{% endif %}</p>
+        <a href="#">Access</a>
+    </div>
+    {% endif %}
+</div>
+{% if permissions.customers == 0 and permissions.suppliers == 0 and permissions.materials == 0 and permissions.purchases == 0 and permissions.sales == 0 and permissions.inventory == 0 and permissions.accounting == 0 and permissions.reporting == 0 %}
+
+<div style="border:1px solid red; padding: 10px;margin-top:20px;">
+    <h4>No tienes permisos asignados</h4>
+    <p>¡No tienes permiso para acceder a ningun Modulo del Sistema!
+        Contacta a tu administrador y solicita los permisos
+    </p>
+</div>
+{% endif %}
+
+{% endblock %}
